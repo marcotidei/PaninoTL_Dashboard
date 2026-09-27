@@ -493,6 +493,7 @@ function handleMqttMessage(topic, message, config = currentConfig) {
       photosSuccessful,
       sdPhotoCount:     (typeof s.sdpc === "number") ? s.sdpc : 0,
       pendingFullResUploads: (typeof s.pu === "number") ? s.pu : 0,
+      pendingGoProRetrievals: (typeof s.pr === "number") ? s.pr : 0,
       photosFailed,
       sdTotalMB:     (typeof s.st === "number") ? s.st : 0,
       sdFreeMB:      (typeof s.sf === "number") ? s.sf : 0,

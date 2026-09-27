@@ -332,8 +332,14 @@ function setDeviceCommandTab(tab) {
 }
 
 function toggleDeviceCommandAction(action) {
-  if (deviceCommandActions.has(action)) deviceCommandActions.delete(action);
-  else deviceCommandActions.add(action);
+  if (deviceCommandActions.has(action)) {
+    deviceCommandActions.delete(action);
+  } else {
+    if (action === "clearRetrievalQueue" && !window.confirm(
+      "Clear every pending GoPro retrieval record? This abandons automatic full-resolution recovery for those captures. Photos on the GoPro SD card are not deleted."
+    )) return;
+    deviceCommandActions.add(action);
+  }
   renderDeviceActionChoices();
   renderDeviceCommandPreview();
 }

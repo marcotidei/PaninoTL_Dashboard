@@ -278,6 +278,7 @@ function actionCommandLabel(action) {
     case "syncTimeNow": return "Sync time now";
     case "clearHealth": return "Clear health";
     case "uploadSdLog": return "Upload SD log";
+    case "clearRetrievalQueue": return "Clear retrieval queue";
     default: return action || "Unknown action";
   }
 }
@@ -381,6 +382,7 @@ function buildSnapshot() {
           dropboxTotalMB: d.dropboxTotalMB,
           dropboxFreeMB:  d.dropboxFreeMB,
           pendingFullResUploads: d.pendingFullResUploads,
+          pendingGoProRetrievals: d.pendingGoProRetrievals,
           logUrl:         d.logUrl,
           lastShotOk:     d.lastShotOk,
           lastUploadOk:   d.lastUploadOk,
@@ -480,6 +482,7 @@ function render() {
     const fullResUpload = Number(d.config.uploadMode) === 2;
     const ensureFullResUpload = Number(d.config.ensureFullResUpload) === 1 || d.config.ensureFullResUpload === true;
     const hasPendingFullResUploads = Number(d.pendingFullResUploads || 0) > 0;
+    const hasPendingGoProRetrievals = Number(d.pendingGoProRetrievals || 0) > 0;
     const goproSdWriteIssues = Number(d.goproSdWriteIssues || 0);
     const goproSdHealthClass = !d.goproSdWriteIssuesValid
       ? ""
@@ -703,6 +706,9 @@ function render() {
               ` : ""}
               ${ensureFullResUpload || hasPendingFullResUploads ? `
                 <div class="row"><span>Pending Uploads:</span><span>${d.pendingFullResUploads || 0}</span></div>
+              ` : ""}
+              ${ensureFullResUpload || hasPendingGoProRetrievals ? `
+                <div class="row"><span>Pending GoPro Retrievals:</span><span>${d.pendingGoProRetrievals || 0}</span></div>
               ` : ""}
               ${uploadEnabled ? `
                 <div class="row ${pendingUploadTimeoutClass}"><span>Upload Timeout:</span><span>${formatTimeoutMin(d.config.uploadTimeout)}</span></div>

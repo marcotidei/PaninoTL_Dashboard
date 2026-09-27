@@ -60,6 +60,7 @@ reference while manually customizing the fake camera.
 - `ok`: last successful shot time.
 - `up`: last successful upload time.
 - `pu`: pending full-resolution upload count.
+- `pr`: pending GoPro full-resolution retrieval count.
 - `cf`: last capture failure detail, or `-`.
 - `err`: last error code.
 - `iss`: standing issue code.
