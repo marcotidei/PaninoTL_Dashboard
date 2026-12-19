@@ -1529,11 +1529,24 @@ body.thumb-size-l .capture-thumb-wrap.kind-compact {
 
 .capture-thumb-wrap.load-failed .thumb-fallback { display: flex; }
 .capture-thumb-wrap.load-failed img,
-.capture-thumb-wrap.load-failed .thumb-badge { visibility: hidden; }
+.capture-thumb-wrap.load-failed .thumb-badge { display: none; }
 .capture-thumb-wrap.load-failed { cursor: default; border: 1px dashed #334155; }
 
 /* The expanded view's image is height:auto, so give an empty state some room. */
-.capture-thumb-wrap.kind-expanded.load-failed { min-height: 120px; }
+.capture-thumb-wrap.kind-expanded.load-failed { aspect-ratio: 4 / 3; }
+
+/* Image tile: let the empty state stretch to fill the tile (which already
+   matches the height of the tallest tile in its row) instead of sitting at a
+   fixed height. A real photo keeps its own aspect ratio. */
+.section.section-capture { align-items: stretch; }
+.section-capture .section-body {
+  display: flex;
+  flex-direction: column;
+}
+.section-capture .capture-thumb-wrap.kind-expanded.load-failed {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
 
 /* Smallest thumbnail: icon only, the label wouldn't fit. */
 body.thumb-size-s .capture-thumb-wrap.kind-compact .thumb-fallback span { display: none; }

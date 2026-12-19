@@ -571,7 +571,7 @@ function render() {
       <div class="content">
         ${alertBannerHtml}
         <div class="sections">
-          <div class="section">
+          <div class="section section-capture">
             <div class="section-icon"><i class="fa-solid fa-image"></i></div>
             <div class="section-body">
               ${captureSrc ? `
