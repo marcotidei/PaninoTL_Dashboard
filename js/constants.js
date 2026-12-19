@@ -10,7 +10,7 @@ const KNOWN_BROKERS = [
 const DEFAULT_TOPIC_PREFIX = "panino";
 const DEFAULT_TOPIC_FILTER = `${DEFAULT_TOPIC_PREFIX}/+/state`;
 const GRACE_SECONDS = 120;
-const DASHBOARD_UPDATED_AT = "2026-08-29 22:21 EDT";
+const DASHBOARD_UPDATED_AT = "2026-12-19 13:47 EST";
 
 // Must stay in sync with ISSUE_* (PaninoTL/include/board_config.h).
 const ISSUE_CODE_TEXT = [
