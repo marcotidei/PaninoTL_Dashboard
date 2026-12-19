@@ -233,7 +233,7 @@ function uploadMissingImageLink(d) {
 function capturePlaceholderHtml(kind) {
   return `
     <div class="capture-thumb-wrap kind-${kind} capture-placeholder" title="Upload enabled, but image link is missing">
-      <i class="fa-solid fa-image-slash"></i>
+      <i class="fa-solid fa-image"></i>
       <span>Image unavailable</span>
     </div>
   `;

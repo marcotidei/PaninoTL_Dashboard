@@ -207,8 +207,23 @@ function captureImgWrap(id, kind, src, isLowRes, notCurrent) {
     badge.textContent = "Preview";
     badge.hidden = true;
 
+    // Shown instead of the <img> when the image can't be loaded at all
+    // (expired/deleted link, offline, blocked): a broken-image glyph plus
+    // alt text looks like a bug, this reads as an intentional empty state.
+    const fallback = document.createElement("div");
+    fallback.className = "thumb-fallback";
+    fallback.innerHTML = '<i class="fa-solid fa-image"></i><span>No image</span>';
+
     wrap.appendChild(img);
+    wrap.appendChild(fallback);
     wrap.appendChild(badge);
+
+    img.addEventListener("error", function () {
+      if (img.getAttribute("src")) wrap.classList.add("load-failed");
+    });
+    img.addEventListener("load", function () {
+      wrap.classList.remove("load-failed");
+    });
 
     // Clicking the thumbnail (compact or expanded) opens the image info modal
     // directly, instead of just toggling the panel open/closed underneath it.
@@ -240,6 +255,7 @@ function captureImgWrap(id, kind, src, isLowRes, notCurrent) {
   if (entry.img.dataset.captureSrc !== src) {
     entry.img.dataset.captureSrc = src;
     entry.img.setAttribute("data-meta-src", src);
+    entry.wrap.classList.remove("load-failed");
     evictStaleCaptureCache(id, src);
     resolveCaptureImageUrl(src).then((url) => {
       if (entry.img.dataset.captureSrc === src) entry.img.setAttribute("src", url);
