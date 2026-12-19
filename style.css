@@ -1200,7 +1200,8 @@ body.thumb-size-l .capture-thumb-wrap.kind-compact {
   color: #64748b;
 }
 
-.cfg-field input {
+.cfg-field input,
+.cfg-field select {
   background: #0f172a;
   color: #e2e8f0;
   border: 1px solid #334155;
@@ -1214,7 +1215,8 @@ body.thumb-size-l .capture-thumb-wrap.kind-compact {
   box-sizing: border-box;
 }
 
-.cfg-field input:focus {
+.cfg-field input:focus,
+.cfg-field select:focus {
   border-color: #38bdf8;
 }
 

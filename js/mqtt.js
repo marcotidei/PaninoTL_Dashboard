@@ -54,12 +54,38 @@ async function loadConfig() {
   return withConfigDefaults({});
 }
 
+// Broker list: picking a preset fills the URL box; editing the URL by hand
+// switches the list to "Custom".
+const CUSTOM_BROKER_VALUE = "__custom__";
+
+function syncBrokerPreset() {
+  const select = document.getElementById("cfg_broker_preset");
+  const url = document.getElementById("cfg_url").value.trim();
+  const match = KNOWN_BROKERS.find(b => b.url === url);
+  select.value = match ? match.url : CUSTOM_BROKER_VALUE;
+}
+
+function initBrokerPresets() {
+  const select = document.getElementById("cfg_broker_preset");
+  if (!select || select.options.length) return;
+  KNOWN_BROKERS.forEach(b => select.add(new Option(b.label, b.url)));
+  select.add(new Option("Custom", CUSTOM_BROKER_VALUE));
+  select.addEventListener("change", () => {
+    if (select.value !== CUSTOM_BROKER_VALUE) {
+      document.getElementById("cfg_url").value = select.value;
+    }
+  });
+  document.getElementById("cfg_url").addEventListener("input", syncBrokerPreset);
+}
+
 function openConfigModal(prefill, forcePrefill = false) {
   prefill = withConfigDefaults(prefill || {});
   const modal = document.getElementById("configModal");
   if (modal.classList.contains("is-visible") && !forcePrefill) return;
 
+  initBrokerPresets();
   document.getElementById("cfg_url").value = prefill.url || DEFAULT_BROKER_URL;
+  syncBrokerPreset();
   document.getElementById("cfg_topic_prefix").value = prefill.topicPrefix || DEFAULT_TOPIC_PREFIX;
   if (Object.prototype.hasOwnProperty.call(prefill, "username")) {
     document.getElementById("cfg_user").value = prefill.username || "";

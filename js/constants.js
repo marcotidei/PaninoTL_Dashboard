@@ -1,6 +1,12 @@
 // Customize these defaults for your broker and MQTT topic layout.
 const HOSTED_BROKER_URL    = "wss://63f5450f2daa43c191b14e9602fcf094.s1.eu.hivemq.cloud:8884/mqtt";
 const DEFAULT_BROKER_URL   = HOSTED_BROKER_URL;
+// Brokers offered in the connect dialog's "Broker" list. The first entry is
+// the default; "Custom" (typing any URL) is always available.
+const KNOWN_BROKERS = [
+  { label: "HiveMQ Cloud (current)", url: HOSTED_BROKER_URL },
+  { label: "EMQX Cloud",             url: "wss://pbf1a3d5.aka.us-east-1.emqxsl.com:8084/mqtt" }
+];
 const DEFAULT_TOPIC_PREFIX = "panino";
 const DEFAULT_TOPIC_FILTER = `${DEFAULT_TOPIC_PREFIX}/+/state`;
 const GRACE_SECONDS = 120;
